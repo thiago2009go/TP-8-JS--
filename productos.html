@@ -1,0 +1,177 @@
+<!-- DECLARACIÓN DEL DOCUMENTO: indica al navegador que usamos HTML5 -->
+<!doctype html>
+<!-- DOCUMENTO HTML: contiene toda la estructura de la página. lang="es" indica idioma español -->
+<html lang="es">
+<!-- CABECERA: metadatos, título de la pestaña, fuentes de Google, Bootstrap y nuestra hoja de estilos -->
+<head>
+  <meta charset="utf-8"> <!-- Permite usar tildes (á, é, í, ó, ú) y la letra ñ sin errores -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Hace que el diseño sea adaptable a celulares -->
+  <title>Productos | TRAMATE</title>
+  <link rel="icon" href="./assets/imagenes/logo de la yerbas.png" type="image/png">
+  <meta name="description" content="Catálogo de yerbas mate de TRAMATE con filtros por variedad y presentación.">
+  <meta name="keywords" content="yerba mate, yerbas premium, Baldo, Esmeralda, Sara, Pindare, TRAMATE">
+  <meta property="og:title" content="Productos | TRAMATE">
+  <meta property="og:description" content="Catálogo de yerbas mate de TRAMATE con filtros por variedad y presentación.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS: framework para grilla responsiva, botones y barra de navegación -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Hoja de estilos personalizada de TRAMATE -->
+  <link rel="stylesheet" href="./assets/style/style.css">
+</head>
+
+<!-- CUERPO DE LA PÁGINA: todo lo que el usuario ve en pantalla -->
+<body>
+
+<!-- ENCABEZADO Y BARRA DE NAVEGACIÓN -->
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./assets/imagenes/logo de la yerbas.png" alt="Logo de la marca" width="90" height="90">
+        TRAMATE
+      </a>
+      <!-- Botón hamburguesa para pantallas pequeñas (celulares/tablets) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- Enlaces de navegación entre páginas -->
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="productos.html">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- CONTENIDO PRINCIPAL DE LA PÁGINA -->
+<main>
+  <!-- BANNER SUPERIOR DE LA SECCIÓN -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Catálogo</span>
+      <h1>Productos</h1>
+      <p class="lead mb-0">Elegí la yerba según el sabor y el estilo que más te guste.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN INTERACTIVA DEL CATÁLOGO (CONSIGNA JS: DOM + EVENTOS + ARRAYS) -->
+  <section class="section" aria-labelledby="catalogo-title">
+    <div class="container">
+
+      <!-- 1. BARRA SUPERIOR: Título + Buscador en tiempo real (evento 'input' en script.js) -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+        <h2 id="catalogo-title" class="section-title mb-0">Nuestras yerbas</h2>
+        <input
+          class="form-control"
+          id="buscador-yerbas"
+          type="search"
+          placeholder="Buscar por nombre o variedad..."
+          aria-label="Buscar yerbas"
+          style="max-width: 340px;"
+        >
+      </div>
+
+      <!-- 2. BOTONES DE FILTRO POR CATEGORÍA (evento 'click' en script.js) -->
+      <div class="filter-bar" aria-label="Filtros de productos">
+        <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
+        <button class="filter-btn" type="button" data-filter="suave">Suaves</button>
+        <button class="filter-btn" type="button" data-filter="tradicional">Tradicionales</button>
+        <button class="filter-btn" type="button" data-filter="intensa">Intensas</button>
+        <button class="filter-btn" type="button" data-filter="premium">Premium</button>
+      </div>
+
+      <!-- 3. FORMULARIO PARA AGREGAR NUEVAS YERBAS AL CATÁLOGO (evento 'submit' en script.js) -->
+      <div class="contact-card mb-4">
+        <h3 class="h5 mb-3" style="color: var(--verde-oscuro); font-weight: 800;">Agregar una yerba al catálogo</h3>
+        <form id="formulario-yerba">
+          <div class="row g-3">
+            <!-- Campo: Nombre y peso -->
+            <div class="col-md-3">
+              <label class="form-label fw-bold" for="nombre-yerba">Marca y presentación</label>
+              <input class="form-control" id="nombre-yerba" name="nombre" type="text" placeholder="Ej. Canarias Serena 1 kg" required>
+            </div>
+            <!-- Campo: Categoría / Perfil de sabor -->
+            <div class="col-md-2">
+              <label class="form-label fw-bold" for="categoria-yerba">Variedad</label>
+              <select class="form-select" id="categoria-yerba" name="categoria" required>
+                <option value="tradicional">Tradicional</option>
+                <option value="suave">Suave</option>
+                <option value="intensa">Intensa</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+            <!-- Campo: Precio -->
+            <div class="col-md-2">
+              <label class="form-label fw-bold" for="precio-yerba">Precio ($)</label>
+              <input class="form-control" id="precio-yerba" name="precio" type="text" placeholder="Ej. $9.800">
+            </div>
+            <!-- Campo NUEVO: Foto del producto -->
+            <div class="col-md-3">
+              <label class="form-label fw-bold" for="imagen-yerba">Foto del producto</label>
+              <input class="d-none" id="imagen-yerba" name="imagen" type="file" accept="image/*">
+              <label class="btn btn-matera w-100 mb-0" for="imagen-yerba">Insertar imagen</label>
+            </div>
+            <!-- Botón de envío -->
+            <div class="col-md-2 d-flex align-items-end">
+              <button class="btn btn-matera w-100" type="submit">Agregar</button>
+            </div>
+          </div>
+        </form>
+        <!-- Párrafo dinámico donde JS muestra avisos (sin usar alert) -->
+        <p id="mensaje-yerbas" class="small fw-bold mt-3 mb-0" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- 4. CONTENEDOR VACÍO: JavaScript lo llena automáticamente con las tarjetas del array -->
+      <div id="contenedor-yerbas" class="product-grid" aria-live="polite"></div>
+
+      <!-- Mensaje que aparece oculto (hidden) y se muestra solo si la búsqueda no tiene coincidencias -->
+      <p id="sin-resultados" class="text-muted fw-bold mt-3" hidden>No se encontraron yerbas con esa búsqueda.</p>
+
+    </div>
+  </section>
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <h2 class="h4">TRAMATE</h2>
+        <p>Yerbas seleccionadas para disfrutar el sabor y la tradición del mate argentino.</p>
+      </div>
+      <div class="col-md-3">
+        <h3 class="h6 text-uppercase">Navegación</h3>
+        <ul class="list-unstyled">
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h3 class="h6 text-uppercase">Contacto</h3>
+        <p class="mb-1"><a href="mailto:tradicionmatera@gmail.com">tradicionmatera@gmail.com</a></p>
+        <p><a href="https://wa.me/5491112345678" target="_blank" rel="noopener">WhatsApp de atención</a></p>
+      </div>
+    </div>
+    <hr class="border-light opacity-25">
+    <!-- El span id="year" se completa automáticamente desde script.js con el año actual -->
+    <p class="small-note mb-0">© <span id="year"></span> Tradición Matera · Proyecto escolar · 5.º año</p>
+  </div>
+</footer>
+
+<!-- SCRIPTS AL FINAL DEL BODY: primero Bootstrap y luego nuestro script.js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
